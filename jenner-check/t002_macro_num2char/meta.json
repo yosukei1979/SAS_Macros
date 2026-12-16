@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_num2char",
+  "source_file": "num2char.sas",
+  "source_blob_sha": "58f55576687986fcd80110b1e4a7179948ce4885",
+  "source_commit": "e0e701986ebb38b210d01aff005a88f8d8a5f3a2",
+  "notes": "num2char.sas macro definition verbatim, followed by a short caller on a small inline dataset; autoexec caps obs"
+}

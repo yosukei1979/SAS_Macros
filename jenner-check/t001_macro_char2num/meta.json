@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_macro_char2num",
+  "source_file": "char2num.sas",
+  "source_blob_sha": "5bb547f8759f02b30d9afeeb29643973595ddef4",
+  "source_commit": "e0e701986ebb38b210d01aff005a88f8d8a5f3a2",
+  "notes": "char2num.sas macro definition verbatim, followed by a short caller on a small inline dataset; autoexec caps obs"
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_macro_setds",
+  "source_file": "setDs.sas",
+  "source_blob_sha": "6138dd78a7f3626658f2a9f1e59bcf6c95077649",
+  "source_commit": "e0e701986ebb38b210d01aff005a88f8d8a5f3a2",
+  "notes": "setDs.sas macro definition verbatim, followed by a short caller on a small inline dataset; autoexec caps obs"
+}

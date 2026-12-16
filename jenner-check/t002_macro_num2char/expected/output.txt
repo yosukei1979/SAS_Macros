@@ -1,0 +1,45 @@
+                                                   The Jenner System            11:40 Wednesday, December 16, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.CHR               Observations          4
+                          Member Type          DATA                   Variables             4
+                          Engine               PARQUET                Indexes               0
+                          Created              12/16/2026 11:40:45    Observation Length    56
+                          Last Modified        12/16/2026 11:40:45    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+ Data Set Page Size  8192
+ Max Obs per Page    145
+ Filename            /tmp/work/r_167cba3ec0254b8386629261108cc977/work/0fe5e93a-0756-44a8-a494-77380b12c352/chr.parquet
+ Release Created     1.5.143
+ Host Created        LINUX
+ Inode Number        3704745
+ Access Permission   rw-r--r--
+ File Size (bytes)   3055
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              3    age         Char     20
+                                              1    id          Num       8
+                                              2    site        Char      8
+                                              4    weight      Char     20
+
+                                                   The Jenner System            11:40 Wednesday, December 16, 2026     2
+
+                                           Obs    id    site    age    weight
+
+                                            1      1     A      34     70.5
+                                            2      2     B      41     82.1
+                                            3      3     A      29     64
+                                            4      4     C      55     90.25
+
