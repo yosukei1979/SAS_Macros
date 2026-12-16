@@ -1,0 +1,109 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*******************************************************************************
+5              FILE NAME    : char2num.sas
+6              TITLE   : Convert character type variable to numeric
+7              PRODUCT : SAS R9.4
+8              AUTHOR  : Y.Inaba
+9              DATE    : 2019/9/13
+10             Desc     :
+11         *******************************************************************************/
+12         %Macro char2num(Input=, Output=, Var=);
+13         %let cnt=%eval(%sysfunc(count(&Var.,$))+1);
+14         %put &cnt;
+15         data _macro0001;
+16         	length mvar temp1 $256;
+17         	mvar=symget("Var");
+18         	do i=1 to &cnt.;
+19         		temp1=scan(mvar,i,"$");
+20         		temp2=cats(temp1,"=_temporary_",temp1);
+21         		temp3=cats(temp1,"=input(_temporary_",temp1,",best.);");
+22         	output;
+23         	end;
+24         run;
+25
+26         proc sql noprint;
+27         	select
+28         		temp1,
+29         		temp2,
+30         		temp3
+31         	into
+32         		:_mtemp1 separated by " "  ,
+33         		:_mtemp2 separated by " ",
+34         		:_mtemp3 separated by ";"
+35         	from  _macro0001;
+36         quit;
+37
+38         data  &Output.(drop=_temporary_:);
+39         set &Input.(rename=(&_mtemp2.));
+40         length &_mtemp1. 8.;
+41         &_mtemp3.;
+42         run;
+43
+44         proc datasets nolist;
+45         	delete _macro:;
+46         quit;
+47         %Mend char2num;
+48
+49
+50         data work.raw;
+51         	input id age $ weight $ site $;
+52         	datalines;
+57         ;
+58         run;
+
+NOTE: The data set WORK.RAW has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         %char2num(Input=work.raw, Output=work.num, Var=age$weight);
+2
+
+NOTE: The data set WORK._MACRO0001 has 2 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.RAW.
+NOTE: The data set WORK.NUM has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Deleting WORK._MACRO0001 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62         proc contents data=work.num;
+63         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64
+65         proc print data=work.num;
+66         run;
+
+NOTE: There were 4 observations read from the data set WORK.NUM.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T11:41:05.575398Z",
+  "_captured_run_id": "r_87860a7ea26d4cb9a0dbab8c03bb8f06",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.RAW has 4 observations and 4 variables.",
+    "NOTE: The data set WORK.NUM has 4 observations and 4 variables.",
+    "NOTE: Deleting WORK._MACRO0001 (memtype=DATA)."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
